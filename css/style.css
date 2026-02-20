@@ -1,0 +1,540 @@
+/* ================================
+   GLOBAL STYLES (Shared Across Pages)
+=================================== */
+body {
+  background: #f4f6f9;
+  font-family: 'Segoe UI', sans-serif;
+}
+h2, h3, h4, h5 {
+  font-weight: 600;
+}
+.form-control:focus, .form-select:focus {
+  box-shadow: none;
+  border-color: #0d6efd;
+}
+.btn-primary {
+  background: #0d6efd;
+  border: none;
+}
+.btn-primary:hover {
+  background: #0b5ed7;
+}
+.btn-success {
+  background: #43e97b;
+  border: none;
+}
+.btn-success:hover {
+  background: #38f9d7;
+}
+
+/* ================================
+   LOGIN PAGE
+=================================== */
+.login-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  color: #fff;
+}
+
+.login-card h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.login-card .form-label {
+  color: #fff;
+}
+
+.login-card a {
+  color: #f8f9fa;
+  text-decoration: underline;
+}
+
+/* ================================
+   SIGNUP PAGE
+=================================== */
+.signup-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;         /* Limits height */
+  overflow-y: auto;         /* Enables scrolling if needed */
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  color: #fff;
+  margin: 2rem auto;
+}
+
+.signup-card h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.signup-card .form-label {
+  color: #fff;
+}
+
+.signup-card a {
+  color: #f8f9fa;
+  text-decoration: underline;
+}
+
+/* ================================
+   AUTH PAGES (Login + Signup)
+=================================== */
+body.auth-page {
+  background: url('../assets/auth-bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ================================
+   STUDENT DASHBOARD
+=================================== */
+.dashboard-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: row;
+}
+
+/* Sidebar layout */
+.sidebar {
+  width: 250px;
+  background: #343a40;
+  color: #fff;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Sidebar header with toggle button */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-header h4 {
+  margin: 0;
+  font-weight: 600;
+  color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.2rem;
+}
+
+.sidebar-header button {
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.sidebar-header button:hover {
+  background: #495057;
+  color: #fff;
+}
+
+/* Sidebar links with icon + label */
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #adb5bd;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.sidebar a i {
+  font-size: 1.2rem;
+  min-width: 20px;
+  text-align: center;
+}
+
+.sidebar a .link-text {
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #495057;
+  color: #fff;
+}
+
+/* Main content area */
+.content {
+  flex: 1;
+  padding: 2rem;
+  background: #f4f6f9;
+  overflow-y: auto;
+}
+
+/* Smooth transition for sidebar and content */
+.sidebar,
+.content {
+  transition: all 0.3s ease;
+}
+
+/* Dashboard header spacing */
+.dashboard-header {
+  margin-top: 1rem;
+  padding-left: 1rem;
+}
+
+/* Complaint status badges */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.status-pending {
+  background: #ffc107;
+  color: #212529;
+}
+
+.status-progress {
+  background: #17a2b8;
+  color: #fff;
+}
+
+.status-resolved {
+  background: #28a745;
+  color: #fff;
+}
+
+/* ================================
+   SIDEBAR TOGGLE (Smooth Collapse)
+=================================== */
+.sidebar {
+  width: 250px;
+  transition: width 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+  padding-top: 4.5rem;
+}
+
+.sidebar-collapsed .sidebar {
+  width: 0;
+  padding: 0;
+}
+
+.sidebar-collapsed .content {
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+}
+
+.dashboard-wrapper {
+  transition: all 0.3s ease;
+}
+
+/* Collapsed sidebar shows only icons */
+.sidebar-collapsed .sidebar {
+  width: 70px;
+  padding: 4.5rem 0.5rem;
+}
+
+.sidebar-collapsed .sidebar .link-text {
+  display: none;
+}
+/* ================================
+   THEME TOGGLE: DARK MODE
+=================================== */
+body.dark-mode {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+body.dark-mode .sidebar {
+  background: #1f1f1f;
+}
+
+body.dark-mode .sidebar a {
+  color: #ccc;
+}
+
+body.dark-mode .sidebar a:hover,
+body.dark-mode .sidebar a.active {
+  background: #333;
+  color: #fff;
+}
+
+body.dark-mode .content {
+  background: #1e1e1e;
+}
+
+body.dark-mode .card {
+  background: #2a2a2a;
+  color: #f1f1f1;
+}
+
+body.dark-mode .card-header {
+  background: #333;
+  color: #fff;
+}
+
+body.dark-mode .btn-outline-dark {
+  color: #fff;
+  border-color: #fff;
+}
+
+body.dark-mode .btn-outline-dark:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* ================================
+   COMPLAINT SUBMISSION FORM PAGE
+=================================== */
+body.complaint-page {
+  background: url('../assets/complaint-bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.form-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;         /* Limits height */
+  overflow-y: auto;         /* Enables scrolling if needed */
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  color: #fff;
+  margin: 2rem auto;
+}
+
+.form-card h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.form-card .form-label {
+  color: #fff;
+}
+
+.form-card a {
+  color: #f8f9fa;
+  text-decoration: underline;
+}
+
+/* ================================
+   FIXED SIDEBAR TOGGLE BUTTON
+=================================== */
+.sidebar-toggle-container {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1050;
+}
+
+.sidebar-toggle-container button {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  background: #343a40;
+  color: #fff;
+  border: 1px solid #fff;
+  transition: background 0.3s ease;
+}
+
+.sidebar-toggle-container button:hover {
+  background: #495057;
+  color: #fff;
+}
+
+body.dark-mode .sidebar-toggle-container button {
+  background: #1f1f1f;
+  border-color: #ccc;
+  color: #ccc;
+}
+
+body.dark-mode .sidebar-toggle-container button:hover {
+  background: #333;
+  color: #fff;
+}
+
+/* ================================
+   ADMIN DASHBOARD
+=================================== */
+.status-escalated { background: #dc3545; color: #fff; }
+
+/* ================================
+   ADMIN ANALYTICS DASHBOARD
+=================================== */
+.card {
+  margin-bottom: 1.5rem;
+}
+
+/* ================================
+   STUDENT PROFILE PAGE
+=================================== */
+
+body.profile-page {
+  background: linear-gradient(to right, #e0f7fa, #f4f6f9);
+}
+
+/* .profile-card {
+  background: linear-gradient(135deg, #ffffff, #f4f6f9);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  margin-top: 2rem;
+  border: 1px solid #e0e0e0;
+} */
+
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.profile-header img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0d6efd;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.profile-header h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.profile-header p {
+  margin: 0;
+  color: #6c757d;
+}
+
+.profile-form .form-label {
+  font-weight: 500;
+  color: #333;
+}
+
+.profile-form input.form-control {
+  border-radius: 6px;
+}
+
+.profile-form input.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: none;
+}
+
+.profile-form button {
+  margin-top: 1rem;
+}
+
+.profile-divider {
+  border-top: 2px solid #eee;
+  margin: 2rem 0;
+}
+
+.password-form input.form-control {
+  border-radius: 6px;
+}
+
+.password-form input.form-control:focus {
+  border-color: #ffc107;
+  box-shadow: none;
+}
+
+.password-form button {
+  margin-top: 1rem;
+}
+
+/* ================================
+   DARK MODE: PROFILE PAGE
+=================================== */
+body.dark-mode .profile-card {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .profile-header p {
+  color: #ccc;
+}
+
+body.dark-mode .profile-form .form-label,
+body.dark-mode .password-form .form-label {
+  color: #f1f1f1;
+}
+
+body.dark-mode .profile-divider {
+  border-color: #444;
+}
+
+/* Profile Image Upload Styling */
+.custom-file-upload {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+.custom-file-upload .file-name {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.profile-header h5 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.profile-header p {
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+/* Profile Info Styling */
+.profile-info {
+  margin-top: 1rem;
+}
+
+.student-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #212529;
+}
+
+.student-email {
+  font-size: 0.95rem;
+  color: #6c757d;
+  margin-bottom: 0;
+}

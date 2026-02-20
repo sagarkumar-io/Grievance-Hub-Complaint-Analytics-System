@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Complaint - College CMS</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="css/submit_complaint.css"> -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="complaint-page">
+
+  <div class="container">
+    <div class="form-card">
+      <div class="text-center mb-4">
+        <i class="fa-solid fa-file-circle-plus fa-3x text-primary"></i>
+        <h3>Submit New Complaint</h3>
+      </div>
+      <form action="submit_complaint.php" method="POST" enctype="multipart/form-data">
+        <!-- Category -->
+        <div class="mb-3">
+          <label for="category" class="form-label">Complaint Category</label>
+          <select class="form-select" id="category" name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Hostel">Hostel</option>
+            <option value="IT Lab">IT Lab</option>
+            <option value="Library">Library</option>
+            <option value="Examination">Examination</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <!-- Priority -->
+        <div class="mb-3">
+          <label for="priority" class="form-label">Priority</label>
+          <select class="form-select" id="priority" name="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Complaint Title</label>
+          <input type="text" class="form-control" id="title" name="title" placeholder="Enter a short title" required>
+        </div>
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Complaint Description</label>
+          <textarea class="form-control" id="description" name="description" rows="4" placeholder="Describe your issue in detail" required></textarea>
+        </div>
+        <!-- File Upload -->
+        <div class="mb-3">
+          <label for="attachment" class="form-label">Attach File (Optional)</label>
+          <input type="file" class="form-control" id="attachment" name="attachment">
+        </div>
+        <!-- Submit Button -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Complaint</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

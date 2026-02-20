@@ -1,0 +1,67 @@
+body {
+  background: #f4f6f9;
+}
+.sidebar {
+  /* height:fit-content; */
+  height: auto;
+  background: #212529;
+  color: #fff;
+  padding-top: 1rem;
+}
+.sidebar a {
+  color: #adb5bd;
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  margin-bottom: 5px;
+  border-radius: 6px;
+}
+.sidebar a:hover, .sidebar a.active {
+  background: #343a40;
+  color: #fff;
+}
+.content {
+  padding: 2rem;
+}
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+/* Complaint status badges */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Pending = Yellow */
+.status-pending {
+  background: #ffc107;
+  color: #212529;
+}
+
+/* In Progress = Blue */
+.status-inprogress {
+  background: #17a2b8; /* consistent blue */
+  color: #fff;
+}
+
+/* Resolved = Green */
+.status-resolved {
+  background: #28a745;
+  color: #fff;
+}
+
+/* Escalated (Admin only) = Red */
+.status-escalated {
+  background: #dc3545;
+  color: #fff;
+}
+.status-pending { background: #ffc107; color: #212529; }
+.status-progress { background: #17a2b8; color: #fff; }
+.status-resolved { background: #28a745; color: #fff; }
+.status-escalated { background: #dc3545; color: #fff; }

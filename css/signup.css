@@ -1,0 +1,31 @@
+body {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.signup-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  padding: 2rem;
+  width: 100%;
+  max-width: 450px;
+}
+.signup-card h3 {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.form-control:focus {
+  box-shadow: none;
+  border-color: #43e97b;
+}
+.btn-success {
+  background: #43e97b;
+  border: none;
+}
+.btn-success:hover {
+  background: #38f9d7;
+}
